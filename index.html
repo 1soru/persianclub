@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your name in Farsi</title>
+<meta name="claude:search" content="A friendly one-screen tool where you type a name in English and see it written in Persian (Farsi) script on a 'Hello, my name is' name tag, with each letter shown as a little tile with its name and sound. Turquoise tile, saffron and pomegranate colors with a handwritten touch. Also called a Farsi name translator, Persian name writer or transliteration tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lalezar&family=Rubik:wght@400;500;700;800&family=Vazirmatn:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--tile:#16a39d;--tile2:#11847f;--saffron:#ffc93c;--pom:#e23a4e;--ink:#1d1a4a;--white:#fff;--soft:#e8f7f6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--tile);color:var(--ink)}
+body{font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+.hand{font-family:Caveat,'Comic Sans MS',cursive}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;color:var(--white);background:var(--tile)}
+.top::before{content:"";position:absolute;inset:0;opacity:.5;background-size:64px 64px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2311847f' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='3' fill='%2311847f'/%3E%3Ccircle cx='64' cy='64' r='3' fill='%2311847f'/%3E%3Ccircle cx='64' cy='0' r='3' fill='%2311847f'/%3E%3Ccircle cx='0' cy='64' r='3' fill='%2311847f'/%3E%3C/svg%3E")}
+.top .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+@media(min-width:820px){.top .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px}}
+.club{font-size:26px;margin:0;color:var(--saffron);transform:rotate(-2deg);display:inline-block}
+h1{font-size:clamp(36px,6.5vw,54px);line-height:1.05;margin:4px 0 10px;font-weight:800;letter-spacing:-.01em}
+.lede{margin:0 0 22px;max-width:34ch;font-size:18px}
+label{display:block;font-weight:700;margin-bottom:8px}
+#nm{width:100%;font-size:22px;font-weight:500;padding:14px 18px;border-radius:16px;border:3px solid var(--ink);background:var(--white);color:var(--ink);min-height:60px;box-shadow:4px 4px 0 var(--ink)}
+#nm::placeholder{color:#8a87a8}
+#nm:focus{outline:none;box-shadow:4px 4px 0 var(--saffron)}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.try>span{font-size:22px;margin-right:2px}
+#ex{display:contents}
+#ex button{background:var(--soft);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;font-weight:500}
+#ex button:hover{background:var(--saffron)}
+</style>
+
+<style>
+.tagcard{background:var(--white);border:3px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;transform:rotate(1.5deg);color:var(--ink)}
+.hello{background:var(--pom);color:var(--white);text-align:center;padding:14px 12px 12px;border-bottom:3px solid var(--ink)}
+.hello b{display:block;font-size:clamp(30px,5vw,40px);line-height:1;font-weight:800;letter-spacing:.02em}
+.hello span{font-size:17px;font-weight:500}
+.tagbody{padding:clamp(14px,3vw,24px) 18px 22px;text-align:center}
+#fa{font-family:Lalezar,Vazirmatn,Tahoma,sans-serif;font-weight:400;font-size:clamp(60px,14vw,100px);line-height:1.35;margin:0;min-height:1.35em;overflow-wrap:anywhere;color:var(--ink)}
+#en{margin:0;font-size:30px;color:var(--tile2);line-height:1.1}
+.pop{animation:pop .28s ease-out}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.below{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:22px}
+#tag{margin:0;font-size:24px;line-height:1.15;max-width:30ch;color:var(--white)}
+#tag.warn{color:var(--saffron)}
+#copy{background:var(--saffron);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 22px;min-height:48px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+#copy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+</style>
+<section class="band top"><div class="wrap">
+  <div>
+    <p class="club hand">Persian Club</p>
+    <h1>What's your name in Farsi?</h1>
+    <p class="lede">Type it in English and we'll write it in Persian for you.</p>
+    <label for="nm">Your name</label>
+    <input id="nm" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Like Olivia Chen">
+  </div>
+  <div>
+    <div class="tagcard">
+      <div class="hello"><b>HELLO</b><span>my name is</span></div>
+      <div class="tagbody">
+        <p id="fa" dir="rtl" lang="fa" aria-live="polite"></p>
+        <p id="en" class="hand"></p>
+      </div>
+    </div>
+    <div class="below">
+      <p id="tag" class="hand"></p>
+      <button id="copy" type="button">Copy</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.letters{background:var(--white)}
+h2{font-size:clamp(28px,4.5vw,38px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.hint{margin:0 0 22px;max-width:52ch}
+.rail{position:relative}
+.start{display:flex;justify-content:flex-end;align-items:flex-end;gap:4px;color:var(--pom);font-size:26px;line-height:1;margin-bottom:6px}
+.start svg{width:48px;height:34px;flex:none}
+#lets{display:flex;flex-direction:column;gap:18px}
+.word{display:flex;flex-wrap:wrap;gap:8px}
+.wl{font-size:24px;line-height:1;color:var(--tile2);text-align:right;margin:0 0 6px}
+.chip{background:var(--soft);border:2px solid var(--ink);border-radius:12px;width:82px;padding:8px 6px 10px;text-align:center;display:flex;flex-direction:column}
+.chip b{display:grid;place-items:center;height:64px;margin-bottom:8px;border-radius:8px;background:var(--tile);color:var(--white);font:700 40px/1 Vazirmatn,Tahoma,sans-serif}
+.chip span{font-weight:700;font-size:16px}
+.chip small{font-size:14px;line-height:1.3;color:#4a4774}
+</style>
+<section class="band letters"><div class="wrap">
+  <h2>Letter by letter</h2>
+  <p class="hint">Farsi goes right to left, so your name starts with the tile on the right.</p>
+  <div class="rail">
+    <div class="start hand" aria-hidden="true">start here<svg viewBox="0 0 48 34"><path d="M3 6c12-4 26 0 32 12 2 4 3 7 3 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M31 22l7 8 5-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="lets"></div>
+  </div>
+</div></section>
+
+<style>
+.facts{background:var(--saffron)}
+.facts ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 28px}
+.facts li b{display:block;font-size:19px;margin-bottom:2px}
+.facts li p{margin:0}
+</style>
+<section class="band facts"><div class="wrap">
+  <h2>A few fun facts about Farsi writing</h2>
+  <ul>
+    <li><b>It goes right to left</b><p>The opposite of English. Books even open from what we'd call the back.</p></li>
+    <li><b>Letters hold hands</b><p>Most letters join the next one, so a letter looks a little different at the start, middle or end of a word.</p></li>
+    <li><b>Some vowels go missing</b><p>Short sounds like the "a" in cat usually aren't written. Readers just know them.</p></li>
+    <li><b>Your name might have twins</b><p>Because of that, one English name can be spelled a few ways in Farsi, and they can all be right.</p></li>
+  </ul>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--white)}
+footer .wrap{display:flex;align-items:center;gap:14px}
+footer svg{width:46px;height:46px;flex:none}
+footer p{margin:0}
+footer .hand{font-size:28px;color:var(--saffron);line-height:1}
+</style>
+<footer class="band"><div class="wrap">
+  <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M21 9l2-6 3 5 3-5 2 6z" fill="#c42a3e"/><circle cx="26" cy="30" r="20" fill="#e23a4e"/><path d="M26 10a20 20 0 0 1 0 40a16 20 0 0 0 0-40z" fill="#c42a3e"/><ellipse cx="18" cy="23" rx="5" ry="3" fill="#ffd0d6" opacity=".7" transform="rotate(-30 18 23)"/></svg>
+  <div>
+    <p class="hand">Happy Yalda!</p>
+    <p>Made by Persian Club for our Yalda Night meeting.</p>
+  </div>
+</div></footer>
+
+<script>
+{
+const D={};
+("liam=لیام|noah=نوا|oliver=الیور|james=جیمز|elijah=الایجا|william=ویلیام|will=ویل|henry=هنری|lucas=لوکاس|luke=لوک|benjamin=بنجامین|ben=بن|theodore=تئودور|theo=تئو|jack=جک|levi=لیوای|alexander=الکساندر|alex=الکس|jackson=جکسون|mateo=متئو|matteo=متئو|daniel=دنیل|michael=مایکل|mason=میسون|sebastian=سباستین|ethan=ایتن|logan=لوگان|owen=اوون|samuel=ساموئل|sam=سم|jacob=جیکوب|asher=اشر|aiden=ایدن|aidan=ایدن|john=جان|joseph=جوزف|joe=جو|wyatt=وایات|david=دیوید|leo=لئو|julian=جولیان|hudson=هادسون|grayson=گریسون|matthew=متیو|matt=مت|ezra=عزرا|gabriel=گابریل|carter=کارتر|isaac=آیزاک|jayden=جیدن|luca=لوکا|anthony=آنتونی|dylan=دیلن|lincoln=لینکلن|thomas=توماس|elias=الیاس|josiah=جوسایا|charles=چارلز|charlie=چارلی|caleb=کیلب|christopher=کریستوفر|chris=کریس|miles=مایلز|jaxon=جکسون|isaiah=آیزایا|andrew=اندرو|andy=اندی|joshua=جاشوا|josh=جاش|nathan=نیتن|nate=نیت|nolan=نولان|adrian=آدریان|cameron=کمرون|santiago=سانتیاگو|eli=الای|aaron=آرون|ryan=رایان|cooper=کوپر|easton=ایستون|kai=کای|christian=کریستین|landon=لندن|colton=کلتون|roman=رومن|axel=اکسل|brooks=بروکس|jonathan=جاناتان|robert=رابرت|rob=راب|ian=ایان|everett=اورت|wesley=وسلی|jeremiah=جرمایا|hunter=هانتر|leonardo=لئوناردو|jordan=جردن|jose=خوزه|bennett=بنت|silas=سایلاس|nicholas=نیکلاس|nick=نیک|parker=پارکر|weston=وستون|austin=آستین|connor=کانر|carson=کارسون|dominic=دومینیک|xavier=زیویر|jace=جیس|emmett=امت|adam=آدام|declan=دکلن|rowan=روان|micah=مایکا|gavin=گوین|george=جرج|max=مکس|maxwell=مکسول|tyler=تایلر|evan=ایوان|kevin=کوین|brandon=براندون|justin=جاستین|jason=جیسون|eric=اریک|steven=استیون|stephen=استیون|brian=برایان|kyle=کایل|zachary=زکری|zach=زک|sean=شان|shawn=شان|patrick=پاتریک|peter=پیتر|paul=پال|mark=مارک|marcus=مارکوس|tristan=تریستان|finn=فین|jake=جیک|blake=بلیک|cole=کول|chase=چیس|grant=گرنت|reid=رید|reed=رید|spencer=اسپنسر|trevor=ترور|tanner=تنر|harrison=هریسون|harry=هری|arthur=آرتور|oscar=اسکار|felix=فلیکس|hugo=هوگو|victor=ویکتور|nathaniel=نتانیل|richard=ریچارد|edward=ادوارد|scott=اسکات|jesse=جسی|tommy=تامی|tom=تام|jimmy=جیمی|danny=دنی|jeffrey=جفری|jeff=جف|timothy=تیموتی|tim=تیم|travis=تراویس|derek=درک|dean=دین|ray=ری|troy=تروی|bryce=برایس|brody=برودی|carlos=کارلوس|diego=دیگو|juan=خوان|luis=لوئیس|miguel=میگل|alejandro=آلخاندرو|javier=خاویر|andres=آندرس|arjun=آرجون|rohan=روهان|vikram=ویکرام|krish=کریش|neil=نیل|raj=راج|rahul=راهول|aarav=آراو|ishaan=ایشان|ravi=راوی|kenji=کنجی|hiro=هیرو|jin=جین|andre=آندره|" +
+"olivia=اولیویا|emma=اما|charlotte=شارلوت|amelia=آملیا|sophia=سوفیا|sofia=سوفیا|sophie=سوفی|mia=میا|isabella=ایزابلا|isabel=ایزابل|bella=بلا|ava=آوا|evelyn=اولین|luna=لونا|harper=هارپر|camila=کامیلا|scarlett=اسکارلت|elizabeth=الیزابت|eleanor=النور|emily=امیلی|chloe=کلویی|mila=میلا|violet=وایولت|penelope=پنلوپه|gianna=جیانا|aria=آریا|abigail=ابیگیل|ella=الا|avery=ایوری|hazel=هیزل|nora=نورا|layla=لیلا|leila=لیلا|leyla=لیلا|lila=لیلا|lily=لیلی|lilly=لیلی|aurora=آرورا|nova=نوا|ellie=الی|madison=مدیسون|grace=گریس|isla=آیلا|willow=ویلو|zoe=زویی|zoey=زویی|riley=رایلی|stella=استلا|hannah=هانا|victoria=ویکتوریا|maya=مایا|naomi=نائومی|audrey=آدری|natalie=نتالی|leah=لیا|lucy=لوسی|savannah=ساوانا|brooklyn=بروکلین|claire=کلر|skylar=اسکایلر|anna=آنا|ana=آنا|caroline=کارولاین|kennedy=کندی|sadie=سیدی|alice=آلیس|madelyn=مدلین|madeline=مدلین|josephine=جوزفین|ruby=روبی|sarah=سارا|sara=سارا|samantha=سامانتا|kaylee=کیلی|kayla=کیلا|alexa=الکسا|alexis=الکسیس|alexandra=الکساندرا|ashley=اشلی|jessica=جسیکا|jennifer=جنیفر|jenny=جنی|lauren=لورن|rachel=ریچل|rebecca=ربکا|megan=مگان|morgan=مورگان|taylor=تیلور|sydney=سیدنی|jasmine=جاسمین|julia=جولیا|juliet=جولیت|katherine=کاترین|catherine=کاترین|kate=کیت|katie=کیتی|nicole=نیکول|michelle=میشل|gabriella=گابریلا|eva=اوا|ivy=آیوی|iris=آیریس|june=جون|quinn=کوئین|piper=پایپر|reese=ریس|elena=النا|valentina=والنتینا|daniela=دانیلا|lucia=لوسیا|mariana=ماریانا|maria=ماریا|natalia=ناتالیا|priya=پریا|angela=آنجلا|christina=کریستینا|amanda=آماندا|andrea=آندریا|ariana=آریانا|brianna=بریانا|delilah=دلایلا|eliana=الیانا|elise=الیز|faith=فیث|georgia=جورجیا|hailey=هیلی|haley=هیلی|jade=جید|kylie=کایلی|lena=لنا|mackenzie=مکنزی|margaret=مارگارت|molly=مالی|paige=پیج|ruth=روث|sabrina=سابرینا|serena=سرنا|tessa=تسا|vanessa=ونسا|vivian=ویوین|emilia=امیلیا|adeline=آدلین|cora=کورا|clara=کلارا|jane=جین|mary=مری|allison=آلیسون|alyssa=آلیسا|amy=ایمی|kiara=کیارا|nina=نینا|lia=لیا|liv=لیو|tina=تینا|diana=دیانا|erin=ارین|kelly=کلی|kim=کیم|kimberly=کیمبرلی|cecilia=سسیلیا|rose=رز|rosie=رزی|annie=انی|sloane=اسلون|sloan=اسلون|blair=بلر|brooke=بروک|hope=هوپ|joy=جوی|eden=ایدن|aubrey=آبری|" +
+"soroush=سروش|sorush=سروش|tara=تارا|kianna=کیانا|kiana=کیانا|ali=علی|reza=رضا|mohammad=محمد|mohammed=محمد|muhammad=محمد|hossein=حسین|hussein=حسین|amir=امیر|arash=آرش|kian=کیان|darius=داریوش|dariush=داریوش|cyrus=کوروش|kourosh=کوروش|koorosh=کوروش|parsa=پارسا|arian=آرین|aryan=آرین|nima=نیما|navid=نوید|babak=بابک|kaveh=کاوه|omid=امید|farhad=فرهاد|behrad=بهراد|bijan=بیژن|kamran=کامران|keyvan=کیوان|kayvan=کیوان|mehdi=مهدی|payam=پیام|pedram=پدرام|pouya=پویا|pooya=پویا|ramin=رامین|saman=سامان|shahab=شهاب|sina=سینا|sepehr=سپهر|siavash=سیاوش|sohrab=سهراب|rostam=رستم|iman=ایمان|armin=آرمین|arman=آرمان|ehsan=احسان|hamid=حمید|hooman=هومن|houman=هومن|kasra=کسری|mani=مانی|mehrdad=مهرداد|milad=میلاد|nader=نادر|parham=پرهام|peyman=پیمان|ramtin=رامتین|shayan=شایان|yousef=یوسف|kiarash=کیارش|daniyal=دانیال|shahram=شهرام|bahram=بهرام|behnam=بهنام|mahyar=مهیار|khashayar=خشایار|artin=آرتین|radin=رادین|raha=رها|kamyar=کامیار|aidin=آیدین|nikan=نیکان|bardia=بردیا|barbod=باربد|hirad=هیراد|ilia=ایلیا|ilya=ایلیا|matin=متین|amirali=امیرعلی|alireza=علیرضا|mohammadreza=محمدرضا|" +
+"yasmin=یاسمین|yasaman=یاسمن|shirin=شیرین|laleh=لاله|nazanin=نازنین|niloufar=نیلوفر|niloofar=نیلوفر|parisa=پریسا|roya=رویا|mina=مینا|mitra=میترا|maryam=مریم|fatemeh=فاطمه|fatima=فاطمه|zahra=زهرا|neda=ندا|negar=نگار|negin=نگین|nika=نیکا|nikki=نیکی|niki=نیکی|golnaz=گلناز|ghazal=غزل|mahsa=مهسا|setareh=ستاره|shadi=شادی|sahar=سحر|saba=صبا|samira=سمیرا|sanaz=ساناز|shiva=شیوا|soraya=ثریا|taraneh=ترانه|yalda=یلدا|azadeh=آزاده|bahar=بهار|donya=دنیا|elham=الهام|elnaz=الناز|hana=هانا|kimia=کیمیا|kimiya=کیمیا|mahtab=مهتاب|mehrnaz=مهرناز|nasim=نسیم|parmis=پرمیس|pegah=پگاه|rana=رعنا|sepideh=سپیده|roxana=رکسانا|roxanne=رکسان|delaram=دلارام|anahita=آناهیتا|darya=دریا|dorsa=درسا|helia=هلیا|melika=ملیکا|mahdis=مهدیس|rozhin=روژین|termeh=ترمه|atousa=آتوسا|atoosa=آتوسا|baran=باران|golnar=گلنار|ladan=لادن|mahnaz=مهناز|mona=مونا|nava=نوا|paria=پریا|parya=پریا|pardis=پردیس|sheida=شیدا|sima=سیما|soheila=سهیلا|tannaz=طناز|yeganeh=یگانه|ziba=زیبا|aynaz=آیناز|avin=آوین|bita=بیتا|elina=الینا|hasti=هستی|kosar=کوثر|mahya=محیا|nazgol=نازگل|saghar=ساغر|" +
+"bayat=بیات|ahmadi=احمدی|hosseini=حسینی|rezaei=رضایی|karimi=کریمی|mohammadi=محمدی|jafari=جعفری|rahimi=رحیمی|moradi=مرادی|sadeghi=صادقی|hashemi=هاشمی|kazemi=کاظمی|rostami=رستمی|tehrani=تهرانی|shirazi=شیرازی|esfahani=اصفهانی|farahani=فراهانی|ghorbani=قربانی|mousavi=موسوی|azizi=عزیزی|akbari=اکبری|ebrahimi=ابراهیمی|amini=امینی|nazari=نظری|abbasi=عباسی|heidari=حیدری|kamali=کمالی|najafi=نجفی|yazdani=یزدانی|zamani=زمانی|" +
+"smith=اسمیت|johnson=جانسون|williams=ویلیامز|brown=براون|jones=جونز|garcia=گارسیا|miller=میلر|davis=دیویس|rodriguez=رودریگز|martinez=مارتینز|lee=لی|chen=چن|wang=وانگ|nguyen=نگوین|patel=پاتل|wilson=ویلسون|anderson=اندرسون|moore=مور|martin=مارتین|white=وایت|clark=کلارک|lewis=لوئیس|walker=واکر|hall=هال|allen=آلن|young=یانگ|king=کینگ|wright=رایت|green=گرین|baker=بیکر|adams=آدامز|nelson=نلسون|hill=هیل|campbell=کمبل|mitchell=میچل|roberts=رابرتز|turner=ترنر|phillips=فیلیپس|evans=ایوانز|collins=کالینز|murphy=مورفی|cook=کوک|rogers=راجرز|peterson=پیترسون|howard=هوارد|ward=وارد|gonzalez=گونزالس|lopez=لوپز|hernandez=هرناندز|perez=پرز|sanchez=سانچز|ramirez=رامیرز|flores=فلورس|rivera=ریورا|torres=تورس|gomez=گومز|diaz=دیاز|liu=لیو|zhang=ژانگ|li=لی|park=پارک|choi=چوی|tran=ترن|wong=وونگ|singh=سینگ|shah=شاه|gupta=گوپتا|sharma=شارما|cohen=کوهن|levy=لوی|friedman=فریدمن|schwartz=شوارتز|ross=راس|stone=استون|fox=فاکس|wolfe=وولف|wolf=وولف|kumar=کومار|thompson=تامسون|matanza=ماتانزا|evangeline=اونجلین|nadi=نادی|gisele=ژیزل|pistey=پیستی|stevens=استیونز|talia=تالیا|tirandazi=تیراندازی|tilley=تیلی|valero=والرو|johnston=جانستون|desmond=دزموند|mackinnon=مک‌کینون|demirovic=دمیرویچ|yuan=یوان|xing=شینگ|ariela=آریلا|palmer=پالمر|mackin=مکین|roland=رولند|patton=پتون|horn=هورن|luddy=لادی|domenica=دومنیکا|garma=گارما|nieto=نیتو|graham=گراهام|riguero=ریگرو|jodat=جودت|aryana=آریانا|nasiri=نصیری|sanjay=سانجی|karpal=کارپال|gordon=گوردون|lu=لو|renna=رنا|lalezari=لاله‌زاری|corbin=کوربین|lamie=لامی|kullens=کالنز|jiahe=جیاهه")
+.split('|').forEach(p=>{const i=p.indexOf('=');if(i>0)D[p.slice(0,i)]=p.slice(i+1)});
+
+const isV=x=>!!x&&'aeiou'.includes(x);
+const CM={b:'ب',d:'د',f:'ف',g:'گ',j:'ج',k:'ک',l:'ل',m:'م',n:'ن',p:'پ',r:'ر',s:'س',t:'ت',v:'و',w:'و',z:'ز',y:'ی',h:'ه','1':'چ','2':'ش','3':'ژ','4':'خ','5':'غ'};
+const GM={aa:['آ','ا'],ee:['ای','ی'],ea:['ای','ی'],ei:['ای','ی'],ey:['ای','ی'],ie:['ای','ی'],ai:['ای','ی'],ay:['ای','ی'],ae:['ای','ی'],oo:['او','و'],ou:['او','و'],ue:['یو','و'],ew:['یو','و'],oa:['او','و'],oe:['او','و'],ow:['او','و'],au:['آ','ا'],aw:['آ','ا'],oi:['اوی','وی'],oy:['اوی','وی'],ia:['ایا','یا'],io:['ایو','یو'],iu:['ایو','یو'],ua:['وا','وا'],eo:['او','ئو'],eu:['یو','یو'],ui:['وی','وی']};
+
+function one(c,first,last,open,syl,nx){
+  const r=nx&&nx.c==='r', s=nx&&nx.c==='s'&&nx.end;
+  if(c==='a'){if(first)return(open||r)?'آ':'ا';if(last)return'ا';if(open==='m')return'ی';return(open||r||s)?'ا':''}
+  if(c==='e'){if(first)return open==='m'?'ای':'ا';if(last)return'ی';return open==='m'?'ی':''}
+  if(c==='i'){if(first)return'ای';return open==='m'?'ای':'ی'}
+  if(c==='o'){if(first)return open?'او':'ا';if(last||open||r)return'و';return syl===0?'ا':'و'}
+  if(c==='u'){if(first)return open?'یو':'ا';if(last||open)return'و';return syl===0?'ا':'و'}
+  if(c==='y'){if(open==='m')return'ای';return first?'ای':'ی'}
+  return'';
+}
+
+function rule(w){
+  w=w.replace(/^kn/,'n').replace(/^wr/,'r').replace(/^ps/,'s').replace(/^x/,'z')
+   .replace(/tion/g,'2n').replace(/ph/g,'f').replace(/tch/g,'1').replace(/dge/g,'j').replace(/que$/,'k').replace(/qu/g,'kw').replace(/q/g,'k').replace(/x/g,'ks').replace(/wh/g,'w')
+   .replace(/ch(?=[rl])/g,'k').replace(/ch/g,'1').replace(/sh/g,'2').replace(/zh/g,'3').replace(/kh/g,'4').replace(/ck/g,'k_').replace(/c(?=[eiy])/g,'s').replace(/c/g,'k')
+   .replace(/gh(?=t)/g,'').replace(/^gh/,'5').replace(/([aeiou])gh(?=[aeiou])/g,'$15').replace(/gh/g,'').replace(/th/g,'t').replace(/g(?=[eiy])/g,'j')
+   .replace(/([bdfgjklmnprstvz])\1/g,'$1_').replace(/ugh(?=[aeiou])/g,'u');
+  const CS='bdfgjklmnprstvwz12345_';
+  let magic=false,vs=false,L=w.length;
+  if(L>=3&&w.endsWith('e')&&CS.includes(w[L-2])){magic='aeiouy'.includes(w[L-3])&&!isV(w[L-4]);vs=w[L-2]==='s';w=w.slice(0,-1)}
+  else if(L>=4&&w.endsWith('es')&&CS.includes(w[L-3])){magic='aeiouy'.includes(w[L-4])&&!isV(w[L-5]);vs=true;w=w.slice(0,-2)+'s'}
+  const t=[];
+  for(let i=0;i<w.length;){
+    const ch=w[i];
+    if(ch==='y'){
+      const pv=isV(w[i-1]),nv=isV(w[i+1]);
+      if((i===0&&nv)||(pv&&nv)){t.push({c:'y'});i++;continue}
+      if(pv&&t.length&&t[t.length-1].v){t[t.length-1].v+='y';i++;continue}
+      t.push({v:'y'});i++;continue;
+    }
+    if(isV(ch)){
+      let g=ch;i++;
+      while(isV(w[i])){g+=w[i];i++}
+      if(w[i]==='w'&&!isV(w[i+1])){g+='w';i++}
+      t.push({v:g});continue;
+    }
+    if(ch==='h'&&isV(w[i-1])&&i===w.length-1){if(w[i-1]==='e'&&t.length)t[t.length-1].eh=true;i++;continue}
+    t.push({c:ch});i++;
+  }
+  if(t.length&&t[t.length-1].c==='s')t[t.length-1].end=true;
+  let lastV=-1;t.forEach((x,k)=>{if(x.v)lastV=k});
+  let out='',syl=0;const n=t.length;
+  for(let k=0;k<n;k++){
+    const x=t[k];
+    if(x.c){
+      if(x.c==='s'){
+        if(k===n-1&&k>0){const p=t[k-1];if((vs&&p.v)||'bdglmnrvz'.includes(p.c||'-')){out+='ز';continue}}
+        if(k===0&&t[1]&&t[1].c&&'tpkmnlw'.includes(t[1].c)){out+='اس';continue}
+      }
+      out+=CM[x.c]||'';continue;
+    }
+    const first=k===0,last=k===n-1,nx=t[k+1],nx2=t[k+2];
+    let open=last||!!(nx&&nx.v)||!!(nx&&nx.c&&nx2&&nx2.v);
+    if(magic&&k===lastV&&!last)open='m';
+    const g=x.v;
+    if(x.eh&&g==='e'){out+=first?'اه':'ه';syl++;continue}
+    if(g.length===1)out+=one(g,first,last,open,syl,nx);
+    else if(GM[g]&&g.length===2)out+=GM[g][first?0:1];
+    else for(let j=0;j<g.length;j++){const two=g.slice(j,j+2);if(GM[two]){out+=GM[two][first&&j===0?0:1];j++}else out+=one(g[j],first&&j===0,last&&j===g.length-1,true,syl,nx)}
+    syl++;
+  }
+  return out;
+}
+
+const LI={'آ':['alef','"aa" as in father'],'ا':['alef','starts a vowel'],'ب':['be','b'],'پ':['pe','p'],'ت':['te','t'],'ث':['se','s'],'ج':['jim','j'],'چ':['che','ch'],'ح':['he','h'],'خ':['khe','kh, throaty'],'د':['dal','d'],'ذ':['zal','z'],'ر':['re','r'],'ز':['ze','z'],'ژ':['zhe','zh, as in measure'],'س':['sin','s'],'ش':['shin','sh'],'ص':['sad','s'],'ض':['zad','z'],'ط':['ta','t'],'ظ':['za','z'],'ع':['eyn','a catch in the throat'],'غ':['gheyn','gh, deep in the throat'],'ف':['fe','f'],'ق':['ghaf','gh, deep in the throat'],'ک':['kaf','k'],'گ':['gaf','g'],'ل':['lam','l'],'م':['mim','m'],'ن':['nun','n'],'و':['vav','v, oo or o'],'ه':['he','h, or "e" at the end'],'ی':['ye','y, ee or ay'],'ئ':['hamze','a short pause']};
+
+const $=id=>document.getElementById(id);
+const inp=$('nm'),fa=$('fa'),tag=$('tag'),lets=$('lets'),copy=$('copy');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+function go(){
+  const raw=inp.value;
+  const words=raw.toLowerCase().split(/[\s\-]+/).map(x=>x.replace(/[^a-z]/g,'')).filter(Boolean);
+  if(!words.length){fa.textContent='';$('en').textContent='';tag.className='tag';tag.textContent='Type your name to fill in the tag.';lets.innerHTML='';copy.hidden=true;return}
+  const res=words.map(x=>D[x]?{fa:D[x],ok:1,w:x}:{fa:rule(x),ok:0,w:x});
+  fa.textContent=res.map(r=>r.fa).join(' ');$('en').textContent=raw.trim();const tc=document.querySelector('.tagbody');tc.classList.remove('pop');void tc.offsetWidth;tc.classList.add('pop');
+  copy.hidden=false;
+  const guess=res.filter(r=>!r.ok).map(r=>cap(r.w));
+  tag.className=guess.length?'tag warn':'tag';
+  tag.textContent=guess.length?'We sounded out '+join(guess)+'.':'This one is on our checked list!';
+  lets.innerHTML=res.map(r=>(res.length>1?'<p class="wl hand">'+cap(r.w)+'</p>':'')+'<div class="word" dir="rtl">'+[...r.fa].filter(c=>LI[c]).map((c,i)=>{const m=LI[c];const s=(c==='ا'&&i>0)?'"aa" as in father':m[1];return '<div class="chip" dir="ltr"><b>'+c+'</b><span>'+m[0]+'</span><small>'+s+'</small></div>'}).join('')+'</div>').join('');
+  try{localStorage.setItem('fa-name',raw)}catch(e){}
+}
+
+inp.addEventListener('input',go);
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(fa.textContent);copy.textContent='Copied'}catch(e){copy.textContent='Press and hold to copy'}setTimeout(()=>copy.textContent='Copy',1800)});
+
+let saved='';try{saved=localStorage.getItem('fa-name')||''}catch(e){}
+inp.value=saved||'Olivia';
+go();
+}
+</script>
+</body>
+</html>
